@@ -9,6 +9,8 @@
 
 param(
     [string]$InstallRoot = (Split-Path -Parent $PSScriptRoot),
+    [ValidateSet("all", "chibi")]
+    [string]$Profile = "all",
     [string]$TorchIndexUrl = "https://download.pytorch.org/whl/cu126",
     [switch]$SkipModels
 )
@@ -114,7 +116,8 @@ if (Test-Path $utxReq) {
 if ($LASTEXITCODE -ne 0) { throw "gguf/modelscope install failed." }
 # Note: Unlike Linux/Colab, Windows uses native OpenGL — do NOT patch moderngl to backend='egl'.
 
-Write-Host "`n=== [5/6] Downloading 16 required models (no HF_TOKEN needed) ===" -ForegroundColor Cyan
+$modelLabel = if ($Profile -eq "chibi") { "14 chibi" } else { "16 required" }
+Write-Host "`n=== [5/6] Downloading $modelLabel models (no HF_TOKEN needed) ===" -ForegroundColor Cyan
 if ($SkipModels) {
     Write-Host "  Skipped (-SkipModels specified)."
 } else {
@@ -126,8 +129,6 @@ if ($SkipModels) {
         @("background_removal",  "birefnet.safetensors",                  "https://huggingface.co/Comfy-Org/BiRefNet/resolve/884af709e9b795d89dafbf97f29c8d6a2386f5c6/background_removal/birefnet.safetensors"),
         # TRELLIS.2 / Pixal3D / MoGe
         @("diffusion_models",    "trellis_2_int8_convrot.safetensors",    "https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/430a9d09b2416687018c8fe8edced2ad4858a439/diffusion_models/trellis_2_int8_convrot.safetensors"),
-        @("diffusion_models",    "pixal3d_int8_convrot.safetensors",      "https://huggingface.co/Comfy-Org/Pixal3D/resolve/f37641be376725d324c56626007cc477f1249a69/diffusion_models/pixal3d_int8_convrot.safetensors"),
-        @("geometry_estimation", "moge_2_vitl_normal_fp16.safetensors",   "https://huggingface.co/Comfy-Org/MoGe/resolve/1484985258ba7ef45c314144fcf0e90924ffbf44/geometry_estimation/moge_2_vitl_normal_fp16.safetensors"),
         @("vae",                 "trellis_2_shape_vae_bf16.safetensors",  "https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/430a9d09b2416687018c8fe8edced2ad4858a439/vae/trellis_2_shape_vae_bf16.safetensors"),
         @("clip_vision",         "dino_v3_L_naf_fp32.safetensors",        "https://huggingface.co/Comfy-Org/Pixal3D/resolve/f37641be376725d324c56626007cc477f1249a69/clip_vision/dino_v3_L_naf_fp32.safetensors"),
         # UltraTex / FLUX.2 Klein 9B (Q8_0 default + Q4_0 fallback)
@@ -136,6 +137,12 @@ if ($SkipModels) {
         @("text_encoders",       "Qwen3-8B-Q4_K_M.gguf",                  "https://huggingface.co/unsloth/Qwen3-8B-GGUF/resolve/main/Qwen3-8B-Q4_K_M.gguf"),
         @("vae",                 "flux2-vae.safetensors",                 "https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors")
     )
+    if ($Profile -eq "all") {
+        $hfModels += @(
+            @("diffusion_models",    "pixal3d_int8_convrot.safetensors",    "https://huggingface.co/Comfy-Org/Pixal3D/resolve/f37641be376725d324c56626007cc477f1249a69/diffusion_models/pixal3d_int8_convrot.safetensors"),
+            @("geometry_estimation", "moge_2_vitl_normal_fp16.safetensors", "https://huggingface.co/Comfy-Org/MoGe/resolve/1484985258ba7ef45c314144fcf0e90924ffbf44/geometry_estimation/moge_2_vitl_normal_fp16.safetensors")
+        )
+    }
     $hasAria2 = [bool](Get-Command "aria2c" -ErrorAction SilentlyContinue)
     foreach ($m in $hfModels) {
         $dir = Join-Path $ModelsDir $m[0]
@@ -200,6 +207,6 @@ if (Test-Path (Join-Path $RepoRoot "workflows")) {
 
 Write-Host "`n================================================================" -ForegroundColor Green
 Write-Host "  Setup complete! Double-click scripts\run_windows.bat to start." -ForegroundColor Green
-Write-Host "  IMPORTANT: In Step03_Tex.json (node 324), change Blender path to:" -ForegroundColor Yellow
+Write-Host "  IMPORTANT: In Step03_Tex.json / Step02_Tex_PixarQ.json (node 324), change Blender path to:" -ForegroundColor Yellow
 Write-Host "    $BlenderExe" -ForegroundColor Yellow
 Write-Host "================================================================" -ForegroundColor Green

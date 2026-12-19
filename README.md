@@ -68,34 +68,52 @@
 
 ---
 
+## 拓展方案：Q 版 / 潮玩手办两步精简版
+
+针对 2.8–3.0 头身 Q 版角色、盲盒手办与卡通萌宠，仓库同步提供精简版两步流程 **`Step01_HD_PixarQ → Step02_Tex_PixarQ`**（省去 Pixal3D / MoGe 权重与 Hi3D 1536 阶段，下载减少约 10 GB、表面更圆润）：
+
+- **展示文档与生图提示词**：[docs/chibi_guide.md](docs/chibi_guide.md)（[English](docs/chibi_guide_en.md)）
+- **Colab L4 一键笔记**：[ImageTo3D_Chibi_Colab_L4.ipynb](ImageTo3D_Chibi_Colab_L4.ipynb)
+
+![Chibi Figurine Showcase](docs/images/chibi_hero.jpg)
+
+---
+
 ## 三、仓库结构
 
 ```text
 .
-├── ImageTo3D_Character_Colab_L4.ipynb   # Colab L4 一键部署笔记
+├── ImageTo3D_Character_Colab_L4.ipynb   # Colab L4 写实三步部署笔记
+├── ImageTo3D_Chibi_Colab_L4.ipynb       # Colab L4 Q 版两步精简部署笔记
 ├── scripts/
 │   ├── setup_windows.bat                # Windows 一键安装入口
-│   ├── setup_windows.ps1                # Windows 环境与模型安装脚本
+│   ├── setup_windows.ps1                # Windows 环境与模型安装脚本（支持 -Profile chibi）
 │   └── run_windows.bat                  # Windows 启动 ComfyUI 脚本
 ├── workflows/
-│   ├── zh/                              # 中文版工作流
+│   ├── zh/                              # 写实三步中文版工作流
 │   │   ├── Step01_CM.json
 │   │   ├── Step01_CM_Pixal3D.json
 │   │   ├── Step02_HD.json
 │   │   └── Step03_Tex.json
-│   └── en/                              # 英文版工作流
-│       ├── Step01_CM.json
-│       ├── Step01_CM_Pixal3D.json
-│       ├── Step02_HD.json
-│       └── Step03_Tex.json
+│   ├── en/                              # 写实三步英文版工作流
+│   │   ├── Step01_CM.json
+│   │   ├── Step01_CM_Pixal3D.json
+│   │   ├── Step02_HD.json
+│   │   └── Step03_Tex.json
+│   └── chibi/                           # Q 版两步精简工作流（zh / en）
+│       ├── zh/ (Step01_HD_PixarQ.json, Step02_Tex_PixarQ.json)
+│       └── en/ (Step01_HD_PixarQ.json, Step02_Tex_PixarQ.json)
 ├── docs/
 │   ├── prompt_guide.md                  # 提示词规范与模板（中文）
 │   ├── prompt_guide_en.md               # Prompt Guide (English)
+│   ├── chibi_guide.md                   # Q 版展示与提示词指南（中文）
+│   ├── chibi_guide_en.md                # Chibi Guide (English)
 │   └── images/                          # 展示图与 360° GIF
 ├── examples/                            # 示例透明底参考图
 │   ├── paladin_full_cutout.png
 │   ├── paladin_head_cutout.png
-│   └── paladin_body_cutout.png
+│   ├── paladin_body_cutout.png
+│   └── dino_front_cutout.png
 ├── LICENSE
 ├── README.md                            # 简体中文文档
 └── README_EN.md                         # English Documentation
@@ -116,7 +134,7 @@
 ### 备选：Windows 本地一键部署（16 GB+ 显存推荐）
 1. 确保本地已安装 **Git for Windows**、**Python 3.11 / 3.12**（勾选加入 `PATH`）及 NVIDIA 驱动（建议留出至少 50 GB 磁盘空间）。
 2. 双击运行 [scripts/setup_windows.bat](scripts/setup_windows.bat)，脚本会自动安装独立 `venv` 的 ComfyUI、CUDA PyTorch、便携版 Blender 5.0、7 个锁定 commit 的自定义节点、16 个公开权重（免 `HF_TOKEN`），并将双语工作流复制到 ComfyUI 侧边栏。
-   - *如需跳过模型下载或自定义安装目录，可用 PowerShell 运行 `.\scripts\setup_windows.ps1 -InstallRoot D:\AI -SkipModels`。*
+   - *如需跳过模型下载、仅下载 Q 版权重或自定义安装目录，可用 PowerShell 运行 `.\scripts\setup_windows.ps1 -InstallRoot D:\AI -Profile chibi`（或 `-SkipModels`）。*
 3. 安装完成后，双击 [scripts/run_windows.bat](scripts/run_windows.bat) 启动 ComfyUI。
 4. **注意**：在 Windows 上使用 `Step03_Tex.json` 时，请将节点 `324` 的 Blender 路径改为安装结束时打印的本地 `blender.exe` 路径。
 

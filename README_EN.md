@@ -68,34 +68,52 @@ For hero characters where facial sharpness matters, follow the modular **"Head F
 
 ---
 
+## Companion Variant: Chibi / Stylized Figurine 2-Step Pipeline
+
+For 2.8–3.0 head-tall chibi characters, collectible figurines, and cute mascots, the repo also ships a streamlined **`Step01_HD_PixarQ → Step02_Tex_PixarQ`** workflow (omits Pixal3D / MoGe and skips the noisy Hi3D 1536 pass, saving ~10 GB of downloads):
+
+- **Showcase & Prompt Guide**: [docs/chibi_guide_en.md](docs/chibi_guide_en.md) ([中文版](docs/chibi_guide.md))
+- **Colab L4 Notebook**: [ImageTo3D_Chibi_Colab_L4.ipynb](ImageTo3D_Chibi_Colab_L4.ipynb)
+
+![Chibi Figurine Showcase](docs/images/chibi_hero.jpg)
+
+---
+
 ## 3. Repository Structure
 
 ```text
 .
-├── ImageTo3D_Character_Colab_L4.ipynb   # Colab L4 deployment notebook
+├── ImageTo3D_Character_Colab_L4.ipynb   # Colab L4 3-step realistic notebook
+├── ImageTo3D_Chibi_Colab_L4.ipynb       # Colab L4 2-step chibi notebook
 ├── scripts/
 │   ├── setup_windows.bat                # Windows installer launcher
-│   ├── setup_windows.ps1                # Windows environment & models setup
+│   ├── setup_windows.ps1                # Windows environment & models setup (-Profile chibi)
 │   └── run_windows.bat                  # Windows ComfyUI launcher
 ├── workflows/
-│   ├── zh/                              # Chinese workflows
+│   ├── zh/                              # Realistic 3-step Chinese workflows
 │   │   ├── Step01_CM.json
 │   │   ├── Step01_CM_Pixal3D.json
 │   │   ├── Step02_HD.json
 │   │   └── Step03_Tex.json
-│   └── en/                              # English workflows
-│       ├── Step01_CM.json
-│       ├── Step01_CM_Pixal3D.json
-│       ├── Step02_HD.json
-│       └── Step03_Tex.json
+│   ├── en/                              # Realistic 3-step English workflows
+│   │   ├── Step01_CM.json
+│   │   ├── Step01_CM_Pixal3D.json
+│   │   ├── Step02_HD.json
+│   │   └── Step03_Tex.json
+│   └── chibi/                           # Chibi 2-step workflows (zh / en)
+│       ├── zh/ (Step01_HD_PixarQ.json, Step02_Tex_PixarQ.json)
+│       └── en/ (Step01_HD_PixarQ.json, Step02_Tex_PixarQ.json)
 ├── docs/
 │   ├── prompt_guide.md                  # Prompt Guide (Chinese)
 │   ├── prompt_guide_en.md               # Prompt Guide (English)
+│   ├── chibi_guide.md                   # Chibi Guide (Chinese)
+│   ├── chibi_guide_en.md                # Chibi Guide (English)
 │   └── images/                          # Renders & 360° GIFs
 ├── examples/                            # Sample transparent PNGs
 │   ├── paladin_full_cutout.png
 │   ├── paladin_head_cutout.png
-│   └── paladin_body_cutout.png
+│   ├── paladin_body_cutout.png
+│   └── dino_front_cutout.png
 ├── LICENSE
 ├── README.md                            # Chinese README
 └── README_EN.md                         # English README
@@ -113,7 +131,7 @@ For hero characters where facial sharpness matters, follow the modular **"Head F
 ### Optional: Windows Local One-Click Setup (16 GB+ VRAM Recommended)
 1. Install **Git for Windows**, **Python 3.11 / 3.12** (added to `PATH`), and an up-to-date NVIDIA driver (~50 GB free disk space recommended).
 2. Double-click [scripts/setup_windows.bat](scripts/setup_windows.bat) — it creates an isolated ComfyUI `venv` with CUDA PyTorch, installs portable Blender 5.0, clones the 7 pinned custom node commits, downloads all 16 public models (no `HF_TOKEN`), and copies both `zh/` and `en/` workflows into ComfyUI's sidebar.
-   - *Optional flags via PowerShell: `.\scripts\setup_windows.ps1 -InstallRoot D:\AI -SkipModels`.*
+   - *Optional flags via PowerShell: `.\scripts\setup_windows.ps1 -InstallRoot D:\AI -Profile chibi` (or `-SkipModels`).*
 3. Launch ComfyUI via [scripts/run_windows.bat](scripts/run_windows.bat).
 4. **Important**: In `Step03_Tex.json`, update node `324` (`Blender path`) to the local `blender.exe` path printed at the end of setup.
 

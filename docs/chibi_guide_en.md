@@ -3,17 +3,18 @@
 [简体中文](chibi_guide.md) | **English** | [Back to Main README](../README_EN.md)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CHENANGBIN/comfyui-image-to-3d-character/blob/main/ImageTo3D_Chibi_Colab_L4.ipynb)
-[![Non-Commercial Warning](https://img.shields.io/badge/Usage-Personal%20Learning%20Only-red.svg)](../README_EN.md#6-license--credits)
+[![FLUX model license](https://img.shields.io/badge/FLUX%20model-Non--Commercial-orange.svg)](../README_EN.md#6-license--credits)
 
 > [!CAUTION]
-> **STRICTLY FOR PERSONAL LEARNING AND RESEARCH — NO COMMERCIAL USE!**
-> Like the main pipeline, **Step 02 (UltraTex) relies on `FLUX.2 Klein base 9B`**, governed by Black Forest Labs' **`FLUX Non-Commercial License v2.1`**. Textured outputs are strictly for personal learning, evaluation, and non-commercial exploration.
+> UltraTex uses FLUX.2 Klein base 9B under the [FLUX Non-Commercial License v2.1](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/blob/main/LICENSE.md). Sections 1(c) and 2(a)–(b) restrict use of the model and its derivatives. Commercial production and end-user generation services require separate authorization. Section 2(d) permits commercial use of outputs subject to the other restrictions. Check Section 2(e) for content review and disclosure obligations, plus the licenses and rights covering other models and inputs.
 
-This streamlined 2-step ComfyUI workflow targets **Pixar-style chibi figurines, stylized mascots, and casual game characters**. It reuses the exact same 7 custom nodes as the main pipeline while **dropping Pixal3D / MoGe (~10 GB saved) and skipping the noisy Hi3D 1536 pass**, producing cleaner rounded forms faster.
+This streamlined 2-step ComfyUI workflow targets **Pixar-style chibi figurines, stylized mascots, and casual game characters**. It reuses the exact same 7 custom nodes as the main pipeline while **dropping Pixal3D / MoGe (~6.25 GB saved, or ~11.86 GB if you also skip the Q4 backup) and skipping the noisy Hi3D 1536 pass**, producing cleaner rounded forms faster.
 
 ---
 
 ## 1. Showcase
+
+The example GLB is a static mesh. Rigging, skinning, facial shapes and animation are separate steps.
 
 ![Chibi Dinosaur Showcase](images/chibi_hero.jpg)
 
@@ -32,7 +33,7 @@ This streamlined 2-step ComfyUI workflow targets **Pixar-style chibi figurines, 
 | :--- | :--- | :--- |
 | **Workflows** | `workflows/zh/` or `en/`: `Step01_CM` / `Step01_CM_Pixal3D` → `Step02_HD` → `Step03_Tex` | `workflows/chibi/zh/` or `en/`: `Step01_HD_PixarQ` → `Step02_Tex_PixarQ` |
 | **Colab Notebook** | [ImageTo3D_Character_Colab_L4.ipynb](../ImageTo3D_Character_Colab_L4.ipynb) | [ImageTo3D_Chibi_Colab_L4.ipynb](../ImageTo3D_Chibi_Colab_L4.ipynb) |
-| **Models Downloaded** | 16 public weights | **13 required by default** (14 if optional `Q4_0` backup enabled; omits Pixal3D / MoGe) |
+| **Models Downloaded** | 16 public weights | **13 by default on Colab** (14 if optional `Q4_0` backup enabled; omits Pixal3D / MoGe) |
 | **Max Sculpt Resolution** | Hi3D `512 → 1024 → 1536` | Hi3D **`512 → 1024` (25 steps / `pad=1.2`, skips `1536`)** |
 | **Default Target Tris** | `20000` (split: `~15K head + 25K body`) | **`15000` (`symmetry=False`)** |
 | **Best For** | Realistic/semi-realistic characters & detailed armor | **2.8–3.0 head-tall chibi characters, collectible figurines, cute creatures** |
@@ -45,7 +46,7 @@ This streamlined 2-step ComfyUI workflow targets **Pixar-style chibi figurines, 
 | **`Step02_Tex_PixarQ.json`** | `#335 LODTailor`: **`15000` tris, `symmetry=False`**; `#341 Bake Forger`: Normal only, `4` samples; `#358 Albedo`: `10` views, `20` steps, `45° +12`; `#364 MR`: `6` views, `16` steps; `#377 Baker`: `2048` + `surface_fill` + `sharp_anchor_v2` | `output/step02_tex/pixar_final_*.glb` | Clean 15K-tri low-poly mesh with crisp matte-satin 2K PBR textures ready for Blender / Unity / Unreal / Godot |
 
 > [!TIP]
-> **Windows Local Setup**: Run `.\scripts\setup_windows.ps1 -Profile chibi` to download only the 13/14 weights needed for the chibi workflow (skipping Pixal3D / MoGe). Set node `324` in `Step02_Tex_PixarQ.json` to your local `blender.exe`. *Untested end-to-end on a high-VRAM local Windows GPU.*
+> **Windows Local Setup**: Run `.\scripts\setup_windows.ps1 -Profile chibi` to download 14 weights including the Q4 backup, skipping Pixal3D and MoGe. Set node `324` in `Step02_Tex_PixarQ.json` to your local `blender.exe`. *Untested end-to-end on a high-VRAM local Windows GPU.*
 
 ---
 

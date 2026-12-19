@@ -3,17 +3,18 @@
 **简体中文** | [English](chibi_guide_en.md) | [返回主文档](../README.md)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CHENANGBIN/comfyui-image-to-3d-character/blob/main/ImageTo3D_Chibi_Colab_L4.ipynb)
-[![Non-Commercial Warning](https://img.shields.io/badge/Usage-Personal%20Learning%20Only-red.svg)](../README.md#六协议与致谢--license--credits)
+[![FLUX model license](https://img.shields.io/badge/FLUX%20model-Non--Commercial-orange.svg)](../README.md#六协议与致谢--license--credits)
 
 > [!CAUTION]
-> **仅供个人学习与研究使用，禁止用于商业用途！**
-> 与主流程相同，本流程的 **Step 02 贴图上色环节（UltraTex）依赖 `FLUX.2 Klein base 9B`**，受 Black Forest Labs 的 **`FLUX Non-Commercial License v2.1`** 约束。产出的带贴图模型仅限个人学习、评估与非商业创作。
+> UltraTex 使用的 FLUX.2 Klein base 9B 受 [FLUX Non-Commercial License v2.1](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/blob/main/LICENSE.md) 约束。第 1(c)、2(a)–(b) 条限制模型及衍生模型的使用，商业生产或面向终端用户提供生成服务需另行取得相应授权。第 2(d) 条允许在遵守其他限制的前提下将输出用于商业用途。请同时核对第 2(e) 条的内容审核与披露要求，以及其他上游许可和素材权利。
 
-本方案是面向**皮克斯 / 潮玩手办 / Q 版角色**的两步精简版 ComfyUI 工作流：共用主仓库相同的 7 个自定义节点与底层引擎，**去掉了写实角色所需的 Pixal3D / MoGe 权重与容易产生多余噪点的 Hi3D 1536 阶段**，下载体积节省约 10 GB，出模速度更快、表面更圆润干净。
+本方案是面向**皮克斯 / 潮玩手办 / Q 版角色**的两步精简版 ComfyUI 工作流：共用主仓库相同的 7 个自定义节点与底层引擎，**去掉了写实角色所需的 Pixal3D / MoGe 权重与容易产生多余噪点的 Hi3D 1536 阶段**，下载体积节省约 6.25 GB（另省略 Q4 备份时合计约 11.86 GB），出模速度更快、表面更圆润干净。
 
 ---
 
 ## 一、成品效果展示
+
+示例 GLB 为静态网格。若要驱动角色，还需另做骨骼、蒙皮、表情和动画。
 
 ![Chibi Dinosaur Showcase](images/chibi_hero.jpg)
 
@@ -32,7 +33,7 @@
 | :--- | :--- | :--- |
 | **工作流文件** | `workflows/zh/` 或 `en/`：`Step01_CM` / `Step01_CM_Pixal3D` → `Step02_HD` → `Step03_Tex` | `workflows/chibi/zh/` 或 `en/`：`Step01_HD_PixarQ` → `Step02_Tex_PixarQ` |
 | **Colab 部署笔记** | [ImageTo3D_Character_Colab_L4.ipynb](../ImageTo3D_Character_Colab_L4.ipynb) | [ImageTo3D_Chibi_Colab_L4.ipynb](../ImageTo3D_Chibi_Colab_L4.ipynb) |
-| **模型下载数量** | 16 个公开权重 | **13 个默认必需模型**（可选勾选 `Q4_0` 备份共 14 个，省略 Pixal3D / MoGe） |
+| **模型下载数量** | 16 个公开权重 | Colab 默认 **13 个必需模型**（可选勾选 `Q4_0` 备份共 14 个，省略 Pixal3D / MoGe） |
 | **雕刻最高分辨率** | Hi3D `512 → 1024 → 1536` | Hi3D **`512 → 1024`（官方 25 步 / `pad=1.2`，跳过 `1536`）** |
 | **默认目标面数** | `20000`（头身分离约 `15K + 25K`） | **`15000`（`symmetry=False`）** |
 | **适用风格** | 写实 / 半写实游戏主角、复杂盔甲 | **2.8–3.0 头身 Q 版角色、盲盒手办、卡通萌宠** |
@@ -45,7 +46,7 @@
 | **`Step02_Tex_PixarQ.json`** | `#335 LODTailor`：**`15000` 面、`symmetry=False`**；`#341 Bake Forger`：仅烘 Normal、`4` 采样；`#358 Albedo`：`10` 视角、`20` 步、`45° +12`；`#364 MR`：`6` 视角、`16` 步；`#377 Baker`：`2048` + `surface_fill` + `sharp_anchor_v2` | `output/step02_tex/pixar_final_*.glb` | 兼顾轻量面数、干净的哑光微绒材质与无死角接缝，可直接导入 Blender / Unity / Unreal / Godot 等引擎 |
 
 > [!TIP]
-> **Windows 本地使用**：在仓库根目录运行 `.\scripts\setup_windows.ps1 -Profile chibi` 即可仅下载 Q 版所需的 13/14 个权重（跳过 Pixal3D / MoGe），并在 `Step02_Tex_PixarQ.json` 节点 `324` 填入本地 `blender.exe` 路径。*注：Windows 脚本尚未在高显存实机完整端到端跑测。*
+> **Windows 本地使用**：在仓库根目录运行 `.\scripts\setup_windows.ps1 -Profile chibi` 会下载 14 个权重（含 Q4 备份，跳过 Pixal3D 和 MoGe），并在 `Step02_Tex_PixarQ.json` 节点 `324` 填入本地 `blender.exe` 路径。*注：Windows 脚本尚未在高显存实机完整端到端跑测。*
 
 ---
 

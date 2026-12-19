@@ -4,15 +4,16 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CHENANGBIN/comfyui-image-to-3d-character/blob/main/ImageTo3D_Character_Colab_L4.ipynb)
 [![License: MIT](https://img.shields.io/badge/Code%20%26%20Workflows-MIT-blue.svg)](LICENSE)
-[![Non-Commercial Warning](https://img.shields.io/badge/Usage-Personal%20Learning%20Only-red.svg)](#6-license--credits)
+[![FLUX model license](https://img.shields.io/badge/FLUX%20model-Non--Commercial-orange.svg)](#6-license--credits)
 
 > [!CAUTION]
-> **STRICTLY FOR PERSONAL LEARNING AND RESEARCH — NO COMMERCIAL USE!**
-> While the workflows and deployment scripts authored in this repository are MIT-licensed, **the texturing stage (`Step03` / UltraTex) relies on `FLUX.2 Klein base 9B`, which is NOT permissively open-source** — it is governed by Black Forest Labs' **`FLUX Non-Commercial License v2.1`**. Therefore, textured outputs from this pipeline must **only be used for personal learning, evaluation, and non-commercial exploration**.
+> UltraTex uses FLUX.2 Klein base 9B under the [FLUX Non-Commercial License v2.1](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/blob/main/LICENSE.md). Sections 1(c) and 2(a)–(b) restrict use of the model and its derivatives. Commercial production and end-user generation services require separate authorization. Section 2(d) permits commercial use of outputs subject to the other restrictions. Check Section 2(e) for content review and disclosure obligations, plus the licenses and rights covering other models and inputs.
 
-A modular ComfyUI workflow suite and **Google Colab L4** deployment notebook for generating game-ready 3D characters, available in both Chinese and English:
+A modular ComfyUI workflow suite and **Google Colab L4** deployment notebook for prototyping 3D character assets, available in both Chinese and English:
 
 **Single Reference Image → 1024 Coarse Mesh (TRELLIS.2 / Pixal3D) → Hi3D 1536 High-Detail Sculpt → Decimation + 2K PBR Baking & Texturing**
+
+Both workflows export **static GLB meshes**. Animation requires separate rigging, skinning and deformation tests.
 
 ![Female Paladin Showcase](docs/images/hero.jpg)
 
@@ -62,15 +63,17 @@ For hero characters where facial sharpness matters, follow the modular **"Head F
 
 ![Split vs Single](docs/images/split_vs_single.jpg)
 
+The single pass uses about 25K triangles and one 2K texture set. The split version uses about 42K triangles and two 2K sets. Both geometry and texture budgets change in this comparison.
+
 ### 2K PBR Texture Maps from Step03
-`step03_final_*.glb` embeds Base Color, Metallic, Roughness, and Bake Forger Normal/AO maps, ready for Blender / Unity / Unreal learning projects:
+`step03_final_*.glb` includes 2K base color, metallic-roughness and normal maps. Bake Forger node `341` bakes normals by default. Ambient occlusion (AO) is disabled.
 ![PBR Maps](docs/images/pbr_maps.jpg)
 
 ---
 
 ## Companion Variant: Chibi / Stylized Figurine 2-Step Pipeline
 
-For 2.8–3.0 head-tall chibi characters, collectible figurines, and cute mascots, the repo also ships a streamlined **`Step01_HD_PixarQ → Step02_Tex_PixarQ`** workflow (omits Pixal3D / MoGe and skips the noisy Hi3D 1536 pass, saving ~10 GB of downloads):
+For 2.8–3.0 head-tall chibi characters, collectible figurines, and cute mascots, the repo also ships a streamlined **`Step01_HD_PixarQ → Step02_Tex_PixarQ`** workflow (omits Pixal3D / MoGe and skips the noisy Hi3D 1536 pass, saving ~6.25 GB in model downloads):
 
 - **Showcase & Prompt Guide**: [docs/chibi_guide_en.md](docs/chibi_guide_en.md) ([中文版](docs/chibi_guide.md))
 - **Colab L4 Notebook**: [ImageTo3D_Chibi_Colab_L4.ipynb](ImageTo3D_Chibi_Colab_L4.ipynb)
@@ -87,7 +90,10 @@ For 2.8–3.0 head-tall chibi characters, collectible figurines, and cute mascot
 ├── ImageTo3D_Chibi_Colab_L4.ipynb       # Colab L4 2-step chibi notebook
 ├── scripts/
 │   ├── setup_windows.bat                # Windows installer launcher
-│   ├── setup_windows.ps1                # Windows environment & models setup (-Profile chibi)
+│   ├── setup_windows.ps1                # Windows setup arguments (-Profile chibi)
+│   ├── setup_windows.py                 # Windows installation and launch
+│   ├── setup_assets.py                  # Shared Git revisions and verified downloads
+│   ├── sync_notebooks.py                # Update standalone Colab cells
 │   └── run_windows.bat                  # Windows ComfyUI launcher
 ├── workflows/
 │   ├── zh/                              # Realistic 3-step Chinese workflows
@@ -125,19 +131,23 @@ For 2.8–3.0 head-tall chibi characters, collectible figurines, and cute mascot
 
 1. Click **Open in Colab** above (or upload [ImageTo3D_Character_Colab_L4.ipynb](ImageTo3D_Character_Colab_L4.ipynb) manually).
 2. Select **Runtime → Change runtime type → L4 GPU (24 GB)**.
-3. Click **Run all** (~6–9 minutes).
+3. Click **Run all** (about 46.9 GB of model downloads on the first run).
 4. Open the printed ComfyUI URL (switch `ACCESS_MODE` to `cloudflared` if the Colab proxy disconnects).
 
 ### Optional: Windows Local One-Click Setup (16 GB+ VRAM Recommended)
-1. Install **Git for Windows**, **Python 3.11 / 3.12** (added to `PATH`), and an up-to-date NVIDIA driver (~50 GB free disk space recommended).
+1. Install **Git for Windows**, **Python 3.11 / 3.12** (added to `PATH`), and an up-to-date NVIDIA driver (~80 GB free disk space recommended).
 2. Double-click [scripts/setup_windows.bat](scripts/setup_windows.bat) — it creates an isolated ComfyUI `venv` with CUDA PyTorch, installs portable Blender 5.0, clones the 7 pinned custom node commits, downloads all 16 public models (no `HF_TOKEN`), and copies both `zh/` and `en/` workflows into ComfyUI's sidebar.
    - *Optional flags via PowerShell: `.\scripts\setup_windows.ps1 -InstallRoot D:\AI -Profile chibi` (or `-SkipModels`).*
-3. Launch ComfyUI via [scripts/run_windows.bat](scripts/run_windows.bat).
-4. **Important**: In `Step03_Tex.json`, update node `324` (`Blender path`) to the local `blender.exe` path printed at the end of setup.
+3. The launcher remembers the last successful install directory in `scripts/.install-root`. Launch ComfyUI via [scripts/run_windows.bat](scripts/run_windows.bat).
+4. **Important**: In `Step03_Tex.json` or `Step02_Tex_PixarQ.json`, update node `324` (`Blender path`) to the local `blender.exe` path printed at the end of setup.
+
+Use a dedicated install directory. Setup pins ComfyUI `3345662d7ab1`, seven custom nodes and all model revisions. Windows uses PyTorch 2.8.0 (CUDA 12.8) and [Triton for Windows 3.4](https://github.com/woct0rdho/triton-windows). Use a compatible NVIDIA driver. Setup stops if an existing `blender` folder lacks `blender.exe`. Choose another `-InstallRoot` to keep that folder intact.
+
+Both platforms verify SHA-256 for new Blender archives and all selected weights, including cached models. Rerun setup after an interruption. A verified replacement preserves any mismatched original with a `.bak` suffix.
 
 > *Note: Because my local GPU lacks sufficient VRAM, the Windows script mirrors the tested Colab L4 commits and weights (without the Linux-only EGL patch), and **has not been tested end-to-end on a local high-VRAM Windows machine**.*
 
-> Outputs are saved under `/content/ComfyUI/output/` (or `/MyDrive/ComfyUI_Hi3D_Output/` if Google Drive is mounted in Cell 1).
+> Windows saves results in `ComfyUI/output/` under the install directory. Colab writes directly to `/MyDrive/ComfyUI_Hi3D_Output/` by default or to `/content/ComfyUI/output/` with Drive disabled.
 
 | Stage | Workflow (`zh/` or `en/`) | Required Input | Output Path | Next Step |
 | :--- | :--- | :--- | :--- | :--- |
@@ -154,9 +164,9 @@ Node `354` in `Step03_Tex.json` defaults to **`FLUX.2-klein-base-9B Q8_0`**, wit
 - In our limited test samples, the visual difference between `Q8_0` and `Q4_0` was subtle and not strongly differentiated due to small sample size.
 - **Recommendation**: Use **`Q4_0`** when VRAM is tight (~7–8 GB); keep **`Q8_0`** when VRAM is sufficient (e.g., Colab L4 24 GB) for better theoretical fidelity.
 
-### 2. Known Issue: "Gluey" Eye Seam Artifact (Easy AI Fix)
+### 2. Known Issue: "Gluey" Eye Seam Artifact
 - **Symptom**: Final textured characters often show a slightly **"gluey" or blobby seam** where the eyeball texture meets the eyelid/socket mesh (a common single-image texturing artifact on glossy recessed geometry).
-- **Fix**: Very easy to resolve — import `step03_final_*.glb` into Blender and use an AI assistant (e.g., Blender MCP or a quick script) to clean up eye normals, smoothing, and local texture/material contrast in a couple of minutes.
+- Inspect the eye normals and base color in Blender. Correct shading or texture seams locally. Fused eyelids or eyeballs may need mesh edits before animation.
 
 ### 3. Reference Image & Prompt Guide
 - Prefer **transparent PNGs** (`Auto Cutout = false`). If using opaque images (`true`), choose a **dark solid charcoal background (`#2B2B2B`)**.
@@ -174,10 +184,14 @@ Node `354` in `Step03_Tex.json` defaults to **`FLUX.2-klein-base-9B Q8_0`**, wit
 > [!IMPORTANT]
 > - **Files authored in this repository** (workflows, docs, Colab notebook, scripts, renders): [MIT License](LICENSE).
 > - **Upstream models & weights keep their own separate licenses**:
->   - **FLUX.2 Klein base 9B** (used by UltraTex in `Step03_Tex.json`, Black Forest Labs): governed by **`FLUX Non-Commercial License v2.1`** — **non-commercial learning & research only**.
+>   - **FLUX.2 Klein base 9B** is used by UltraTex in both pipelines. See the [model and output terms](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/blob/main/LICENSE.md), especially Sections 1(c) and 2.
 >   - **Hi3D** nodes & weights (AeroX / OCEANO HK HOLDING LIMITED): **Hi3D Open License Agreement v1.0**.
 >   - **TRELLIS.2 / Pixal3D / MoGe / DINOv3**: governed by their respective official licenses (DINOv3: Meta DINOv3 License).
 > - This is not legal advice.
+
+### Maintenance and testing
+
+After editing `scripts/setup_assets.py`, run `python scripts/sync_notebooks.py` to update both standalone notebooks. Run `python -m unittest discover -s tests -v` for offline installer, notebook and workflow checks.
 
 ### Credits
 - Base workflow inspiration: [PixelArtistry-Hi3D](https://github.com/pixelartistry/PixelArtistry-Hi3D)

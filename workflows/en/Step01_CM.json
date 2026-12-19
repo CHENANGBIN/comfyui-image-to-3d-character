@@ -82,7 +82,7 @@
         "models": [
           {
             "name": "birefnet.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/BiRefNet/resolve/884af709e9b795d89dafbf97f29c8d6a2386f5c6/background_removal/birefnet.safetensors",
             "directory": "background_removal"
           }
         ]
@@ -303,7 +303,7 @@
         "models": [
           {
             "name": "trellis_2_int8_convrot.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/main/diffusion_models/trellis_2_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/430a9d09b2416687018c8fe8edced2ad4858a439/diffusion_models/trellis_2_int8_convrot.safetensors",
             "directory": "diffusion_models"
           }
         ]
@@ -353,7 +353,7 @@
         "models": [
           {
             "name": "trellis_2_shape_vae_bf16.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/vae/trellis_2_shape_vae_bf16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/TRELLIS.2/resolve/430a9d09b2416687018c8fe8edced2ad4858a439/vae/trellis_2_shape_vae_bf16.safetensors",
             "directory": "vae"
           }
         ]
@@ -399,7 +399,7 @@
         "models": [
           {
             "name": "dino_v3_L_naf_fp32.safetensors",
-            "url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/main/clip_vision/dino_v3_L_naf_fp32.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Pixal3D/resolve/f37641be376725d324c56626007cc477f1249a69/clip_vision/dino_v3_L_naf_fp32.safetensors",
             "directory": "clip_vision"
           }
         ]

@@ -532,7 +532,7 @@
         0.5,
         true
       ],
-      "title": "B · Bake Forger 烘焙（仅烘焙法线/AO；颜色与金属粗糙度由 UltraTex 生成）"
+      "title": "B · Bake Forger 烘焙（仅烘焙法线；颜色与金属粗糙度由 UltraTex 生成）"
     },
     {
       "id": 342,
@@ -1451,7 +1451,7 @@
       "flags": {},
       "order": 0,
       "mode": 0,
-      "title": "合并材质：UltraTex 颜色/金属粗糙度 + Bake Forger 法线/AO",
+      "title": "合并材质：UltraTex 颜色/金属粗糙度 + Bake Forger 法线",
       "inputs": [
         {
           "name": "mesh",
@@ -2452,7 +2452,7 @@
     },
     {
       "id": 3,
-      "title": "3 · 法线/AO 烘焙与顶点焊接",
+      "title": "3 · 法线烘焙与顶点焊接",
       "bounding": [
         1720,
         0,

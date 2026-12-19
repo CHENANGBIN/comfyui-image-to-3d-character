@@ -532,7 +532,7 @@
         0.5,
         true
       ],
-      "title": "B · Bake Forger (Normal/AO Only; Albedo/MR from UltraTex)"
+      "title": "B · Bake Forger (Normal Only, Albedo/MR from UltraTex)"
     },
     {
       "id": 342,
@@ -1451,7 +1451,7 @@
       "flags": {},
       "order": 0,
       "mode": 0,
-      "title": "Merge Materials: UltraTex Albedo/MR + Bake Forger Normal/AO",
+      "title": "Merge Materials: UltraTex Albedo/MR + Bake Forger Normal",
       "inputs": [
         {
           "name": "mesh",
@@ -2452,7 +2452,7 @@
     },
     {
       "id": 3,
-      "title": "3 · Normal/AO Baking & Vertex Merge",
+      "title": "3 · Normal Baking & Vertex Merge",
       "bounding": [
         1720,
         0,

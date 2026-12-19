@@ -4,15 +4,16 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/CHENANGBIN/comfyui-image-to-3d-character/blob/main/ImageTo3D_Character_Colab_L4.ipynb)
 [![License: MIT](https://img.shields.io/badge/Code%20%26%20Workflows-MIT-blue.svg)](LICENSE)
-[![Non-Commercial Warning](https://img.shields.io/badge/Usage-Personal%20Learning%20Only-red.svg)](#六协议与致谢--license--credits)
+[![FLUX model license](https://img.shields.io/badge/FLUX%20model-Non--Commercial-orange.svg)](#六协议与致谢--license--credits)
 
 > [!CAUTION]
-> **仅供个人学习与研究使用，禁止用于商业用途！**
-> 本仓库自有的工作流与脚本采用 MIT 协议，但 **Step 03 贴图上色环节（UltraTex）所依赖的 `FLUX.2 Klein base 9B` 模型并非宽松开源协议**，其受 Black Forest Labs 的 **`FLUX Non-Commercial License v2.1`（非商业许可）** 约束。因此，整套流程产出的带贴图模型**仅限个人学习、评估与非商业创作，严禁未经授权直接用于任何商业项目或付费服务**。
+> UltraTex 使用的 FLUX.2 Klein base 9B 受 [FLUX Non-Commercial License v2.1](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/blob/main/LICENSE.md) 约束。第 1(c)、2(a)–(b) 条限制模型及衍生模型的使用，商业生产或面向终端用户提供生成服务需另行取得相应授权。第 2(d) 条允许在遵守其他限制的前提下将输出用于商业用途。请同时核对第 2(e) 条的内容审核与披露要求，以及其他上游许可和素材权利。
 
 一套面向**游戏角色资产学习与原型制作**的 ComfyUI 分步式工作流与 **Google Colab L4** 一键部署方案，提供中/英双语工作流与文档：
 
 **单张参考图 → 1024 粗模（TRELLIS.2 / Pixal3D） → Hi3D 1536 高精雕刻 → 智能减面 + 2K PBR 烘焙上色**
+
+两套流程交付的都是**静态 GLB 网格**。用于动画前，还需完成骨骼绑定、蒙皮和形变测试。
 
 ![Female Paladin Showcase](docs/images/hero.jpg)
 
@@ -62,15 +63,17 @@
 
 ![Split vs Single](docs/images/split_vs_single.jpg)
 
+对照图中的全身直出约 25K 三角面、1 套 2K 贴图，头身分离约 42K 三角面、2 套 2K 贴图。两者的几何和贴图预算均不同，无法单独衡量拆分带来的收益。
+
 ### 3. Step03 产出的 2K PBR 贴图通道
-`step03_final_*.glb` 内置了完整 PBR 贴图（Base Color / Metallic / Roughness + Bake Forger 法线与 AO），可直接导入 Blender / Unity / Unreal 学习使用：
+`step03_final_*.glb` 包含 2K 基础色、金属度与粗糙度打包贴图，以及法线贴图。Bake Forger 节点 `341` 默认仅烘焙法线，环境光遮蔽（AO）已关闭。
 ![PBR Maps](docs/images/pbr_maps.jpg)
 
 ---
 
 ## 拓展方案：Q 版 / 潮玩手办两步精简版
 
-针对 2.8–3.0 头身 Q 版角色、盲盒手办与卡通萌宠，仓库同步提供精简版两步流程 **`Step01_HD_PixarQ → Step02_Tex_PixarQ`**（省去 Pixal3D / MoGe 权重与 Hi3D 1536 阶段，下载减少约 10 GB、表面更圆润）：
+针对 2.8–3.0 头身 Q 版角色、盲盒手办与卡通萌宠，仓库同步提供精简版两步流程 **`Step01_HD_PixarQ → Step02_Tex_PixarQ`**（跳过 Hi3D 1536 阶段，省去 Pixal3D 和 MoGe 两份权重，减少约 6.25 GB 下载量）：
 
 - **展示文档与生图提示词**：[docs/chibi_guide.md](docs/chibi_guide.md)（[English](docs/chibi_guide_en.md)）
 - **Colab L4 一键笔记**：[ImageTo3D_Chibi_Colab_L4.ipynb](ImageTo3D_Chibi_Colab_L4.ipynb)
@@ -87,7 +90,10 @@
 ├── ImageTo3D_Chibi_Colab_L4.ipynb       # Colab L4 Q 版两步精简部署笔记
 ├── scripts/
 │   ├── setup_windows.bat                # Windows 一键安装入口
-│   ├── setup_windows.ps1                # Windows 环境与模型安装脚本（支持 -Profile chibi）
+│   ├── setup_windows.ps1                # Windows 参数入口（支持 -Profile chibi）
+│   ├── setup_windows.py                 # Windows 安装和启动逻辑
+│   ├── setup_assets.py                  # Git 版本与下载校验
+│   ├── sync_notebooks.py                # 同步两份独立 Colab 笔记
 │   └── run_windows.bat                  # Windows 启动 ComfyUI 脚本
 ├── workflows/
 │   ├── zh/                              # 写实三步中文版工作流
@@ -126,23 +132,27 @@
 ### Step 0：准备云端环境
 1. 点击顶部 **Open in Colab** 徽章（或手动上传 [ImageTo3D_Character_Colab_L4.ipynb](ImageTo3D_Character_Colab_L4.ipynb) 到 Colab）。
 2. 顶部菜单：**代码执行程序 (Runtime) → 更改运行时类型**，选择 **L4 GPU (24 GB)**。
-3. 点击 **全部运行 (Run all)**，约 6～9 分钟完成安装与模型下载。
+3. 点击 **全部运行 (Run all)**，首次需下载约 46.9 GB 模型，耗时取决于网络与磁盘速度。
 4. 点击第 4 个单元格输出的代理链接打开 ComfyUI（如遇代理断连，可将 `ACCESS_MODE` 切为 `cloudflared`）。
 
 > 也可直接使用 `examples/` 目录中的示例透明底 PNG 进行首次测试。
 
 ### 备选：Windows 本地一键部署（16 GB+ 显存推荐）
-1. 确保本地已安装 **Git for Windows**、**Python 3.11 / 3.12**（勾选加入 `PATH`）及 NVIDIA 驱动（建议留出至少 50 GB 磁盘空间）。
+1. 确保本地已安装 **Git for Windows**、**Python 3.11 / 3.12**（勾选加入 `PATH`）及 NVIDIA 驱动（建议留出约 80 GB 磁盘空间）。
 2. 双击运行 [scripts/setup_windows.bat](scripts/setup_windows.bat)，脚本会自动安装独立 `venv` 的 ComfyUI、CUDA PyTorch、便携版 Blender 5.0、7 个锁定 commit 的自定义节点、16 个公开权重（免 `HF_TOKEN`），并将双语工作流复制到 ComfyUI 侧边栏。
    - *如需跳过模型下载、仅下载 Q 版权重或自定义安装目录，可用 PowerShell 运行 `.\scripts\setup_windows.ps1 -InstallRoot D:\AI -Profile chibi`（或 `-SkipModels`）。*
-3. 安装完成后，双击 [scripts/run_windows.bat](scripts/run_windows.bat) 启动 ComfyUI。
-4. **注意**：在 Windows 上使用 `Step03_Tex.json` 时，请将节点 `324` 的 Blender 路径改为安装结束时打印的本地 `blender.exe` 路径。
+3. 安装成功后会把安装目录记录在本机 `scripts/.install-root`。双击 [scripts/run_windows.bat](scripts/run_windows.bat) 启动 ComfyUI。
+4. **注意**：在 Windows 上使用 `Step03_Tex.json` 或 `Step02_Tex_PixarQ.json` 时，请将节点 `324` 的 Blender 路径改为安装结束时打印的本地 `blender.exe` 路径。
+
+建议使用独立的安装目录。安装程序固定了 ComfyUI `3345662d7ab1`、七个节点及所有模型版本。Windows 默认安装 PyTorch 2.8.0（CUDA 12.8）和 [Triton for Windows 3.4](https://github.com/woct0rdho/triton-windows)，请使用兼容的 NVIDIA 驱动。已有 `blender` 目录却找不到 `blender.exe` 时，安装会停止并保留原目录，可改用其他 `-InstallRoot`。
+
+Windows 和 Colab 都会校验新下载的 Blender 安装包以及所有选定模型的 SHA-256，包括已缓存的模型。下载中断后可重新运行安装步骤。若原模型校验失败，替代文件通过校验后才会将原文件备份为 `.bak`。
 
 > *注：由于本人本地显卡显存不足，该 Windows 脚本严格对齐 Colab L4 笔记本的节点版本与权重列表编写（已移除 Linux 专属的 EGL 补丁），**尚未在高显存 Windows 实机上完整端到端跑测**。*
 
 ### Step 1 → Step 2 → Step 3 执行与产物衔接
 
-> 所有产出默认保存在 `/content/ComfyUI/output/`（若单元格 1 开启 Google Drive 挂载，会自动同步至 `/MyDrive/ComfyUI_Hi3D_Output/`）。
+> 所有产出在 Windows 上保存在安装目录下的 `ComfyUI/output/`。Colab 默认直接写入 `/MyDrive/ComfyUI_Hi3D_Output/`，关闭 Drive 挂载后写入 `/content/ComfyUI/output/`。
 
 | 阶段 | 拖入工作流（`zh/` 或 `en/`） | 输入要求 | 输出路径与命名 | 下一步怎么接 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -159,9 +169,9 @@
 - 在当前有限的测试样本下，`Q8_0` 与 `Q4_0` 的肉眼差异不明显，可能受样本量限制尚未完全拉开差距。
 - **建议**：显存紧张时优先选用 **`Q4_0`**（约 7–8 GB）；显存充裕时（如 Colab L4 24 GB）仍建议使用精度更高的 **`Q8_0`**。
 
-### 2. 常见瑕疵与一键修复：眼球“胶水状”粘连
+### 2. 常见瑕疵与处理建议：眼球“胶水状”粘连
 - **现象**：成品模型的**眼睛部分**经常会出现眼球贴图与眼眶底模衔接不佳，呈现轻微的**“胶水状”反光粘连、发白或糊边**（单图 AI 上色在凹陷眼窝与高光球面处的典型通病）。
-- **解决方式**：**修复非常简单**——将 `step03_final_*.glb` 导入 Blender 后，可以直接借助 AI 助手（如 Blender MCP / 自动化脚本）对眼部区域做法线重算、平滑与局部材质/贴图修正，几分钟即可恢复自然通透的眼神。
+- 在 Blender 中分别检查法线与基础色贴图，按问题位置修正着色或贴图接缝。若眼睑和眼球几何粘连，制作动画前可能需要局部改模。
 
 ### 3. 参考图与抠图开关
 - **首选透明底 PNG**（`开关：自动抠图 = false`），避免自动抠图对浅灰/纯白背景产生误判。
@@ -180,10 +190,14 @@
 > [!IMPORTANT]
 > - **本仓库自有内容**（工作流、文档、Colab 笔记、部署脚本、展示图）：基于 [MIT License](LICENSE) 开源。
 > - **上游模型与权重保留各自独立许可**：
->   - **FLUX.2 Klein base 9B**（`Step03_Tex.json` 中的 UltraTex 贴图上色底座，Black Forest Labs）：受 **`FLUX Non-Commercial License v2.1`** 约束（**非宽松开源协议，仅限非商业学习研究**；如需商用必须另行获得商业授权或更换商用协议的贴图模型）。
+>   - 两套工作流均通过 UltraTex 使用 **FLUX.2 Klein base 9B**。请分别核对[许可原文](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/blob/main/LICENSE.md)第 1(c) 条和第 2 条中的模型使用与输出使用条件。
 >   - **Hi3D** 节点与权重（AeroX / OCEANO HK HOLDING LIMITED）：遵循 **Hi3D Open License Agreement v1.0**（如将 Hi3D 本身集成至产品/服务需遵循其署名与体量限制）。
 >   - **TRELLIS.2 / Pixal3D / MoGe / DINOv3** 等模型各自遵循对应官方许可（其中 DINOv3 遵循 Meta DINOv3 License）。
 > - 本说明不构成法律意见，使用前请自行核对各上游仓库最新协议。
+
+### 维护与自检
+
+修改 `scripts/setup_assets.py` 后运行 `python scripts/sync_notebooks.py`，将版本信息和下载逻辑同步到两份独立笔记。运行 `python -m unittest discover -s tests -v` 可离线检查安装逻辑、笔记和工作流。
 
 ### 特别致谢
 - 基础管线灵感与原版工作流：[PixelArtistry-Hi3D](https://github.com/pixelartistry/PixelArtistry-Hi3D)

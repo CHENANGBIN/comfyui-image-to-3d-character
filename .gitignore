@@ -1,0 +1,31 @@
+# Local Windows install directories (created by scripts/setup_windows.bat)
+ComfyUI/
+blender/
+
+# Model weights & caches
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.bin
+.modelscope_cache/
+.ultratex_cache/
+
+# Large 3D working files
+*.glb
+*.gltf
+*.fbx
+*.obj
+*.blend
+*.blend1
+
+# Python / Jupyter / OS noise
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env

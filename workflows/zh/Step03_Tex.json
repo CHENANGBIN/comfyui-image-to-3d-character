@@ -1,0 +1,2518 @@
+{
+  "id": "77be8ab3-e2f0-4823-bac8-260b4ceee973",
+  "revision": 0,
+  "last_node_id": 507,
+  "last_link_id": 1508,
+  "nodes": [
+    {
+      "id": 122,
+      "type": "LoadImage",
+      "pos": [
+        20,
+        540
+      ],
+      "size": [
+        400,
+        520
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1366,
+            1367
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            1506
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "title": "2 · 上传参考图（与 Step01/Step02 相同）"
+    },
+    {
+      "id": 324,
+      "type": "PrimitiveString",
+      "pos": [
+        460,
+        180
+      ],
+      "size": [
+        340,
+        90
+      ],
+      "flags": {},
+      "order": 43,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1313,
+            1323
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "PrimitiveString"
+      },
+      "widgets_values": [
+        "/content/blender/blender"
+      ],
+      "title": "Blender 可执行文件路径（Colab 默认 /content/blender/blender）"
+    },
+    {
+      "id": 326,
+      "type": "MemoryCleaner",
+      "pos": [
+        910,
+        80
+      ],
+      "size": [
+        340,
+        170
+      ],
+      "flags": {},
+      "order": 45,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "input_1",
+          "type": "*",
+          "link": 1417,
+          "shape": 7
+        },
+        {
+          "name": "input_2",
+          "type": "*",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output_1",
+          "type": "*",
+          "links": [
+            1418,
+            1419
+          ]
+        },
+        {
+          "name": "output_2",
+          "type": "*",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MemoryCleaner",
+        "aux_id": "Mstafa-awad/ComfyUI-Memory-Cleaner"
+      },
+      "widgets_values": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "title": "1 · 清理显存"
+    },
+    {
+      "id": 333,
+      "type": "MeshToFile3D",
+      "pos": [
+        910,
+        290
+      ],
+      "size": [
+        340,
+        60
+      ],
+      "flags": {},
+      "order": 52,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 1419
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D_GLB",
+          "links": [
+            1320
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "MeshToFile3D"
+      },
+      "title": "2 · 高模转 GLB（作为 Bake Forger 烘焙源）"
+    },
+    {
+      "id": 335,
+      "type": "LODTailorTheMeshTrimmer",
+      "pos": [
+        910,
+        390
+      ],
+      "size": [
+        340,
+        520
+      ],
+      "flags": {},
+      "order": 54,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 1418
+        },
+        {
+          "name": "blender_path",
+          "type": "STRING",
+          "widget": {
+            "name": "blender_path"
+          },
+          "link": 1313
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "links": [
+            1376
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LODTailorTheMeshTrimmer",
+        "aux_id": "Mstafa-awad/LODTailor-The-Mesh-Trimmer-ComfyuiNode"
+      },
+      "widgets_values": [
+        "blender",
+        20000,
+        3,
+        1.05,
+        0.5,
+        0.25,
+        0.2,
+        true,
+        false,
+        true,
+        0.0015,
+        1e-06,
+        0.0001,
+        100,
+        true,
+        1800
+      ],
+      "title": "A · LODTailor 智能减面（默认 2 万面，建议头模 1.5 万 / 身体 2.5 万）"
+    },
+    {
+      "id": 337,
+      "type": "UnwrapMesh",
+      "pos": [
+        1290,
+        390
+      ],
+      "size": [
+        340,
+        180
+      ],
+      "flags": {},
+      "order": 56,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 1376
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "links": [
+            1317
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "UnwrapMesh"
+      },
+      "widgets_values": [
+        "pec",
+        1536,
+        2,
+        0.0002
+      ],
+      "title": "低模自动展开 UV"
+    },
+    {
+      "id": 338,
+      "type": "MeshSmoothNormals",
+      "pos": [
+        1290,
+        610
+      ],
+      "size": [
+        340,
+        80
+      ],
+      "flags": {},
+      "order": 57,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 1317
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "links": [
+            1318
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "MeshSmoothNormals"
+      },
+      "widgets_values": [
+        180
+      ],
+      "title": "平滑法线"
+    },
+    {
+      "id": 339,
+      "type": "MeshToFile3D",
+      "pos": [
+        1290,
+        730
+      ],
+      "size": [
+        340,
+        60
+      ],
+      "flags": {},
+      "order": 58,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 1318
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D_GLB",
+          "links": [
+            1319
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "MeshToFile3D"
+      },
+      "title": "低模转 GLB"
+    },
+    {
+      "id": 340,
+      "type": "MemoryCleaner",
+      "pos": [
+        1740,
+        80
+      ],
+      "size": [
+        400,
+        170
+      ],
+      "flags": {},
+      "order": 59,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "input_1",
+          "type": "*",
+          "link": 1319,
+          "shape": 7
+        },
+        {
+          "name": "input_2",
+          "type": "*",
+          "link": 1320,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output_1",
+          "type": "*",
+          "links": [
+            1322
+          ]
+        },
+        {
+          "name": "output_2",
+          "type": "*",
+          "links": [
+            1321
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MemoryCleaner",
+        "aux_id": "Mstafa-awad/ComfyUI-Memory-Cleaner"
+      },
+      "widgets_values": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "title": "烘焙前释放内存"
+    },
+    {
+      "id": 341,
+      "type": "LODTailorBakeForger",
+      "pos": [
+        2180,
+        80
+      ],
+      "size": [
+        400,
+        1150
+      ],
+      "flags": {},
+      "order": 60,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "high_poly",
+          "type": "FILE_3D_GLB",
+          "link": 1321
+        },
+        {
+          "name": "low_poly",
+          "type": "FILE_3D_GLB",
+          "link": 1322
+        },
+        {
+          "name": "blender_path",
+          "type": "STRING",
+          "widget": {
+            "name": "blender_path"
+          },
+          "link": 1323
+        }
+      ],
+      "outputs": [
+        {
+          "name": "baked_glb",
+          "type": "FILE_3D_GLB",
+          "links": [
+            1330
+          ]
+        },
+        {
+          "name": "base_color",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "normal",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "roughness",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "metallic",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "emission",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "ao",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "info",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LODTailorBakeForger",
+        "aux_id": "Mstafa-awad/LODTailor-Bake-Forger"
+      },
+      "widgets_values": [
+        "blender",
+        true,
+        true,
+        1,
+        true,
+        2048,
+        false,
+        2048,
+        false,
+        2048,
+        false,
+        2048,
+        false,
+        2048,
+        false,
+        2048,
+        false,
+        true,
+        16,
+        16,
+        256,
+        "AUTO",
+        4096,
+        0.005,
+        8,
+        0.0019,
+        0.029,
+        0.02,
+        0.092,
+        0.5,
+        0.35,
+        "0.5,0.5,1.0,1.0",
+        "0.8,0.8,0.8,1.0",
+        0.9,
+        0.0,
+        0.5,
+        true
+      ],
+      "title": "B · Bake Forger 烘焙（仅烘焙法线/AO；颜色与金属粗糙度由 UltraTex 生成）"
+    },
+    {
+      "id": 342,
+      "type": "WTiVoFastMergeByDistance",
+      "pos": [
+        1740,
+        290
+      ],
+      "size": [
+        400,
+        230
+      ],
+      "flags": {},
+      "order": 61,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "FILE_3D_GLB",
+          "link": 1330
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "FILE_3D_GLB",
+          "links": [
+            1364
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "WTiVoFastMergeByDistance",
+        "aux_id": "Mstafa-awad/WTiVo-FastMergeByDistance"
+      },
+      "widgets_values": [
+        0.0001,
+        false,
+        true,
+        "TEXTURE_SAFE",
+        true,
+        100
+      ],
+      "title": "C · 按距离快速焊接顶点（保护贴图安全模式）"
+    },
+    {
+      "id": 353,
+      "type": "UTXFileToMesh",
+      "pos": [
+        3090,
+        80
+      ],
+      "size": [
+        340,
+        80
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "file",
+          "type": "FILE_3D_GLB,FILE_3D",
+          "link": 1365
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MESH",
+          "type": "MESH",
+          "slot_index": 0,
+          "links": [
+            1344,
+            1368
+          ]
+        },
+        {
+          "name": "UTX_REPORT",
+          "type": "UTX_REPORT",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UTXFileToMesh"
+      },
+      "title": "GLB 文件转网格"
+    },
+    {
+      "id": 354,
+      "type": "UnetLoaderGGUF",
+      "pos": [
+        2690,
+        80
+      ],
+      "size": [
+        360,
+        70
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            1333,
+            1340
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UnetLoaderGGUF"
+      },
+      "widgets_values": [
+        "flux-2-klein-base-9b-Q8_0.gguf"
+      ],
+      "title": "加载上色主模型 (默认 Q8_0 高画质 / 可切 Q4_0 省显存)"
+    },
+    {
+      "id": 355,
+      "type": "VAELoader",
+      "pos": [
+        2690,
+        320
+      ],
+      "size": [
+        360,
+        70
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            1334,
+            1341
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "title": "加载 VAE (FLUX.2)"
+    },
+    {
+      "id": 356,
+      "type": "CLIPLoaderGGUF",
+      "pos": [
+        2690,
+        190
+      ],
+      "size": [
+        360,
+        90
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            1420
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoaderGGUF"
+      },
+      "widgets_values": [
+        "Qwen3-8B-Q4_K_M.gguf",
+        "flux2"
+      ],
+      "title": "加载文本编码器 (Qwen3-8B)"
+    },
+    {
+      "id": 357,
+      "type": "UTXTextEncode",
+      "pos": [
+        2690,
+        430
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1421
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            1336,
+            1342
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UTXTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "空提示词编码（漫反射颜色）"
+    },
+    {
+      "id": 358,
+      "type": "UTXGenerateTextureViewsV23",
+      "pos": [
+        3960,
+        80
+      ],
+      "size": [
+        380,
+        560
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "UTX_PREPARED_SOURCE_V23",
+          "link": 1347
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1333
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 1334
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 1336
+        },
+        {
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 1354
+        }
+      ],
+      "outputs": [
+        {
+          "name": "UTX_VIEW_COLLECTION",
+          "type": "UTX_VIEW_COLLECTION",
+          "links": [
+            1355
+          ]
+        },
+        {
+          "name": "all_views_512",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "contact_sheet",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "generation_setup_to_bake",
+          "type": "UTX_TEXTURE_SETUP",
+          "links": [
+            1356
+          ]
+        }
+      ],
+      "title": "生成多视角漫反射颜色（在此调整分辨率与视角数）",
+      "properties": {
+        "Node name for S&R": "UTXGenerateTextureViews"
+      },
+      "widgets_values": [
+        "ultratex_flux2.safetensors",
+        1,
+        "ultratex_flux2_decoder.pt",
+        "albedo",
+        1024,
+        12,
+        0,
+        "fixed",
+        4,
+        4,
+        1,
+        0.2,
+        "guided",
+        0.55,
+        4,
+        true
+      ]
+    },
+    {
+      "id": 364,
+      "type": "UTXGenerateTextureViewsV23",
+      "pos": [
+        4380,
+        80
+      ],
+      "size": [
+        380,
+        560
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "UTX_PREPARED_SOURCE_V23",
+          "link": 1351
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1340
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 1341
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 1342
+        },
+        {
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 1353
+        }
+      ],
+      "outputs": [
+        {
+          "name": "UTX_VIEW_COLLECTION",
+          "type": "UTX_VIEW_COLLECTION",
+          "links": [
+            1357
+          ]
+        },
+        {
+          "name": "all_views_512",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "contact_sheet",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "generation_setup_to_bake",
+          "type": "UTX_TEXTURE_SETUP",
+          "links": [
+            1358
+          ]
+        }
+      ],
+      "title": "生成多视角金属度与粗糙度（6 视角）",
+      "properties": {
+        "Node name for S&R": "UTXGenerateTextureViewsV23"
+      },
+      "widgets_values": [
+        "ultratex_flux2_mr.safetensors",
+        1,
+        "ultratex_flux2_decoder.pt",
+        "mr",
+        1024,
+        6,
+        0,
+        "fixed",
+        4,
+        4,
+        1,
+        0.2,
+        "independent",
+        0.55,
+        4,
+        true
+      ]
+    },
+    {
+      "id": 368,
+      "type": "LoadBackgroundRemovalModel",
+      "pos": [
+        460,
+        540
+      ],
+      "size": [
+        340,
+        70
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "bg_model",
+          "type": "BACKGROUND_REMOVAL",
+          "links": [
+            1332
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadBackgroundRemovalModel"
+      },
+      "widgets_values": [
+        "birefnet.safetensors"
+      ],
+      "title": "加载 BiRefNet 抠图模型"
+    },
+    {
+      "id": 369,
+      "type": "RemoveBackground",
+      "pos": [
+        460,
+        650
+      ],
+      "size": [
+        340,
+        60
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "bg_removal_model",
+          "type": "BACKGROUND_REMOVAL",
+          "link": 1332
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1367
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": [
+            1346
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RemoveBackground"
+      },
+      "title": "自动移除背景"
+    },
+    {
+      "id": 370,
+      "type": "PreviewImage",
+      "pos": [
+        3470,
+        310
+      ],
+      "size": [
+        380,
+        240
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1348
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "6 视角 RGB 法线图预览",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 371,
+      "type": "PreviewImage",
+      "pos": [
+        3470,
+        590
+      ],
+      "size": [
+        380,
+        240
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 1349
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "title": "对齐后的彩色参考图预览",
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      }
+    },
+    {
+      "id": 372,
+      "type": "MaskToImage",
+      "pos": [
+        3470,
+        870
+      ],
+      "size": [
+        380,
+        60
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 1350
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskToImage"
+      },
+      "title": "遮罩转图像"
+    },
+    {
+      "id": 374,
+      "type": "UTXUnwrapMeshUVV25",
+      "pos": [
+        3090,
+        200
+      ],
+      "size": [
+        340,
+        110
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 1344
+        }
+      ],
+      "outputs": [
+        {
+          "name": "uv_mesh",
+          "type": "MESH",
+          "links": [
+            1345
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UTXUnwrapMeshUVV25"
+      },
+      "widgets_values": [
+        2048,
+        "keep_existing",
+        16
+      ],
+      "title": "UV 设置：保留现有低模 UV (keep_existing)"
+    },
+    {
+      "id": 375,
+      "type": "UTXPrepareTextureV25",
+      "pos": [
+        3470,
+        80
+      ],
+      "size": [
+        380,
+        190
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 1345
+        },
+        {
+          "name": "reference",
+          "type": "IMAGE",
+          "link": 1366
+        },
+        {
+          "name": "mask",
+          "shape": 7,
+          "type": "MASK",
+          "link": 1508
+        },
+        {
+          "name": "runtime",
+          "shape": 7,
+          "type": "UTX_RUNTIME_POLICY",
+          "link": 1374
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prepared_source",
+          "type": "UTX_PREPARED_SOURCE_V23",
+          "links": [
+            1347,
+            1351
+          ]
+        },
+        {
+          "name": "prepared_mesh",
+          "type": "MESH",
+          "links": []
+        },
+        {
+          "name": "normal_views_512",
+          "type": "IMAGE",
+          "links": [
+            1348
+          ]
+        },
+        {
+          "name": "aligned_reference_512",
+          "type": "IMAGE",
+          "links": [
+            1349
+          ]
+        },
+        {
+          "name": "aligned_mask_512",
+          "type": "MASK",
+          "links": [
+            1350
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UTXPrepareTextureV25"
+      },
+      "widgets_values": [
+        "front",
+        "foreground",
+        "auto_smooth",
+        1024,
+        "native_mesh_fit",
+        0.0,
+        0,
+        1.0
+      ],
+      "title": "准备网格与参考图数据"
+    },
+    {
+      "id": 376,
+      "type": "UTXTextEncode",
+      "pos": [
+        2690,
+        580
+      ],
+      "size": [
+        360,
+        110
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1422
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            1353,
+            1354
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UTXTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "title": "空提示词编码（金属粗糙度）"
+    },
+    {
+      "id": 377,
+      "type": "UTXFastSurfaceTextureBaker",
+      "pos": [
+        4870,
+        80
+      ],
+      "size": [
+        400,
+        290
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "albedo_setup",
+          "type": "UTX_TEXTURE_SETUP",
+          "link": 1356
+        },
+        {
+          "name": "albedo_views",
+          "type": "UTX_VIEW_COLLECTION",
+          "link": 1355
+        },
+        {
+          "name": "mr_setup",
+          "shape": 7,
+          "type": "UTX_TEXTURE_SETUP",
+          "link": 1358
+        },
+        {
+          "name": "mr_views",
+          "shape": 7,
+          "type": "UTX_VIEW_COLLECTION",
+          "link": 1357
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "links": []
+        },
+        {
+          "name": "glb",
+          "type": "FILE_3D_GLB",
+          "links": []
+        },
+        {
+          "name": "base_color",
+          "type": "IMAGE",
+          "links": [
+            1369
+          ]
+        },
+        {
+          "name": "roughness",
+          "type": "IMAGE",
+          "links": [
+            1370
+          ]
+        },
+        {
+          "name": "metallic",
+          "type": "IMAGE",
+          "links": [
+            1371
+          ]
+        },
+        {
+          "name": "observed_coverage",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UTXFastSurfaceTextureBaker"
+      },
+      "widgets_values": [
+        2048,
+        "surface_fill",
+        "sharp_anchor_v2",
+        "auto"
+      ],
+      "title": "3 · 高速表面贴图烘焙器 (UltraTex 2.2, sharp_anchor_v2)"
+    },
+    {
+      "id": 383,
+      "type": "MemoryCleaner",
+      "pos": [
+        1740,
+        560
+      ],
+      "size": [
+        400,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "UltraTex 前清理显存（随后加载文本编码器）",
+      "inputs": [
+        {
+          "name": "input_1",
+          "type": "*",
+          "link": 1364,
+          "shape": 7
+        },
+        {
+          "name": "input_2",
+          "type": "*",
+          "link": 1420,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output_1",
+          "type": "*",
+          "links": [
+            1365
+          ]
+        },
+        {
+          "name": "output_2",
+          "type": "*",
+          "links": [
+            1421,
+            1422
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MemoryCleaner"
+      },
+      "widgets_values": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 384,
+      "type": "UTXApplyMaterials",
+      "pos": [
+        5310,
+        80
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "合并材质：UltraTex 颜色/金属粗糙度 + Bake Forger 法线/AO",
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 1368
+        },
+        {
+          "name": "base_color",
+          "type": "IMAGE",
+          "link": 1369,
+          "shape": 7
+        },
+        {
+          "name": "roughness",
+          "type": "IMAGE",
+          "link": 1370,
+          "shape": 7
+        },
+        {
+          "name": "metallic",
+          "type": "IMAGE",
+          "link": 1371,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MESH",
+          "type": "MESH",
+          "links": [
+            1372
+          ]
+        },
+        {
+          "name": "UTX_REPORT",
+          "type": "UTX_REPORT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UTXApplyMaterials"
+      },
+      "widgets_values": [
+        "OpenGL",
+        "inherit",
+        0.5,
+        "v_down"
+      ]
+    },
+    {
+      "id": 385,
+      "type": "UTXCreate3DFile",
+      "pos": [
+        5310,
+        260
+      ],
+      "size": [
+        340,
+        140
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "最终成品网格转 GLB",
+      "inputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "link": 1372
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FILE_3D_GLB",
+          "type": "FILE_3D_GLB",
+          "links": [
+            1373
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UTXCreate3DFile"
+      }
+    },
+    {
+      "id": 386,
+      "type": "Save3DAdvanced",
+      "pos": [
+        5690,
+        80
+      ],
+      "size": [
+        360,
+        420
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "保存最终成品游戏模型（输出至 output/step03）",
+      "inputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D",
+          "link": 1377
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D",
+          "links": []
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "links": []
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": []
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Save3DAdvanced"
+      },
+      "widgets_values": [
+        "step03/step03_final",
+        "",
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": 387,
+      "type": "UTXConfigureRuntime",
+      "pos": [
+        2690,
+        730
+      ],
+      "size": [
+        360,
+        300
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "UltraTex 临时缓存目录（留空则默认 output/.ultratex_cache，运行后自动清理）",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "UTX_RUNTIME_POLICY",
+          "type": "UTX_RUNTIME_POLICY",
+          "links": [
+            1374
+          ]
+        },
+        {
+          "name": "UTX_REPORT",
+          "type": "UTX_REPORT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UTXConfigureRuntime"
+      },
+      "widgets_values": [
+        "",
+        256,
+        16.0,
+        2048,
+        768,
+        4096,
+        12.0,
+        512,
+        64
+      ]
+    },
+    {
+      "id": 388,
+      "type": "UTXCacheCleaner",
+      "pos": [
+        5310,
+        440
+      ],
+      "size": [
+        340,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "title": "UTX 4 · 缓存清理器（运行完毕自动清空 output/.ultratex_cache）",
+      "inputs": [
+        {
+          "name": "passthrough",
+          "type": "FILE_3D_GLB",
+          "shape": 7,
+          "link": 1373
+        }
+      ],
+      "outputs": [
+        {
+          "name": "passthrough",
+          "type": "FILE_3D_GLB",
+          "links": [
+            1377
+          ]
+        },
+        {
+          "name": "cache_size",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "cleanup_report",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UTXCacheCleaner"
+      },
+      "widgets_values": [
+        "delete_when_executed",
+        true
+      ]
+    },
+    {
+      "id": 501,
+      "type": "Load3D",
+      "pos": [
+        20,
+        80
+      ],
+      "size": [
+        400,
+        420
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": []
+        },
+        {
+          "name": "mesh_path",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "normal",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": []
+        },
+        {
+          "name": "recording_video",
+          "type": "VIDEO",
+          "links": []
+        },
+        {
+          "name": "model_3d",
+          "type": "FILE_3D",
+          "links": [
+            1500
+          ]
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "links": []
+        }
+      ],
+      "title": "1 · 上传高精白模 GLB（Step02 的 step02_1536）",
+      "properties": {
+        "Resource Folder": "",
+        "Node name for S&R": "Load3D",
+        "Camera Config": {
+          "cameraType": "perspective",
+          "fov": 35,
+          "hasCustomUp": false,
+          "state": {
+            "position": {
+              "x": 1.420273246105803,
+              "y": 2.5636685011715894,
+              "z": 1.9377721196008855
+            },
+            "target": {
+              "x": 0,
+              "y": 2.0552815016985404,
+              "z": 0
+            },
+            "zoom": 1,
+            "cameraType": "perspective",
+            "quaternion": {
+              "x": -0.0989145066490808,
+              "y": 0.30931287489209175,
+              "z": 0.032367728016620106,
+              "w": 0.9452480076590484
+            },
+            "fov": 35,
+            "aspect": 1,
+            "near": 0.01,
+            "far": 10000,
+            "frustum": {
+              "left": -5,
+              "right": 5,
+              "top": 5,
+              "bottom": -5
+            }
+          }
+        },
+        "Light Config": {
+          "intensity": 3,
+          "hdri": {
+            "enabled": false,
+            "hdriPath": "",
+            "showAsBackground": false,
+            "intensity": 1
+          }
+        },
+        "Scene Config": {
+          "showGrid": true,
+          "backgroundColor": "#282828",
+          "backgroundImage": "",
+          "backgroundRenderMode": "tiled",
+          "models": [
+            {
+              "position": {
+                "x": 0.00034581346297124504,
+                "y": 2.055219493767249,
+                "z": 0.013039552474450322
+              },
+              "quaternion": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 1
+              },
+              "scale": {
+                "x": 5.001540658600548,
+                "y": 5.001540658600548,
+                "z": 5.001540658600548
+              }
+            }
+          ]
+        },
+        "Model Config": {
+          "upDirection": "original",
+          "materialMode": "original",
+          "showSkeleton": false,
+          "gizmo": {
+            "enabled": false,
+            "mode": "translate",
+            "position": {
+              "x": 0.00034581346297124504,
+              "y": 2.055219493767249,
+              "z": 0.013039552474450322
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 5.001540658600548,
+              "y": 5.001540658600548,
+              "z": 5.001540658600548
+            }
+          }
+        }
+      },
+      "widgets_values": [
+        "none",
+        "upload3dmodel",
+        "uploadExtraResources",
+        "clear",
+        "",
+        1024,
+        1024
+      ],
+      "widgets_values_named": {
+        "model_file": "none",
+        "upload 3d model": "upload3dmodel",
+        "upload extra resources": "uploadExtraResources",
+        "clear": "clear",
+        "image": "",
+        "width": 1024,
+        "height": 1024
+      }
+    },
+    {
+      "id": 502,
+      "type": "Get3DComponents",
+      "pos": [
+        460,
+        80
+      ],
+      "size": [
+        340,
+        60
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_STL,FILE_3D",
+          "link": 1500
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "MESH",
+          "links": [
+            1417
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Get3DComponents"
+      },
+      "title": "提取三维网格"
+    },
+    {
+      "id": 506,
+      "type": "InvertMask",
+      "pos": [
+        460,
+        750
+      ],
+      "size": [
+        340,
+        60
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 1506
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            1507
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "InvertMask"
+      },
+      "widgets_values": [],
+      "title": "反转PNG透明遮罩 (前景变白)"
+    },
+    {
+      "id": 507,
+      "type": "ComfySwitchNode",
+      "pos": [
+        460,
+        850
+      ],
+      "size": [
+        340,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "type": "MASK",
+          "link": 1507
+        },
+        {
+          "name": "on_true",
+          "type": "MASK",
+          "link": 1346
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "MASK",
+          "links": [
+            1508
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.33.0",
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      },
+      "color": "#322",
+      "bgcolor": "#533",
+      "title": "开关：自动抠图 (透明PNG请关)"
+    }
+  ],
+  "links": [
+    [
+      1313,
+      324,
+      0,
+      335,
+      1,
+      "STRING"
+    ],
+    [
+      1317,
+      337,
+      0,
+      338,
+      0,
+      "MESH"
+    ],
+    [
+      1318,
+      338,
+      0,
+      339,
+      0,
+      "MESH"
+    ],
+    [
+      1319,
+      339,
+      0,
+      340,
+      0,
+      "FILE_3D_GLB"
+    ],
+    [
+      1320,
+      333,
+      0,
+      340,
+      1,
+      "FILE_3D_GLB"
+    ],
+    [
+      1321,
+      340,
+      1,
+      341,
+      0,
+      "*"
+    ],
+    [
+      1322,
+      340,
+      0,
+      341,
+      1,
+      "*"
+    ],
+    [
+      1323,
+      324,
+      0,
+      341,
+      2,
+      "STRING"
+    ],
+    [
+      1330,
+      341,
+      0,
+      342,
+      0,
+      "FILE_3D_GLB"
+    ],
+    [
+      1332,
+      368,
+      0,
+      369,
+      0,
+      "BACKGROUND_REMOVAL"
+    ],
+    [
+      1333,
+      354,
+      0,
+      358,
+      1,
+      "MODEL"
+    ],
+    [
+      1334,
+      355,
+      0,
+      358,
+      2,
+      "VAE"
+    ],
+    [
+      1336,
+      357,
+      0,
+      358,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      1340,
+      354,
+      0,
+      364,
+      1,
+      "MODEL"
+    ],
+    [
+      1341,
+      355,
+      0,
+      364,
+      2,
+      "VAE"
+    ],
+    [
+      1342,
+      357,
+      0,
+      364,
+      3,
+      "CONDITIONING"
+    ],
+    [
+      1344,
+      353,
+      0,
+      374,
+      0,
+      "MESH"
+    ],
+    [
+      1345,
+      374,
+      0,
+      375,
+      0,
+      "MESH"
+    ],
+    [
+      1346,
+      369,
+      0,
+      507,
+      1,
+      "MASK"
+    ],
+    [
+      1347,
+      375,
+      0,
+      358,
+      0,
+      "UTX_PREPARED_SOURCE_V23"
+    ],
+    [
+      1348,
+      375,
+      2,
+      370,
+      0,
+      "IMAGE"
+    ],
+    [
+      1349,
+      375,
+      3,
+      371,
+      0,
+      "IMAGE"
+    ],
+    [
+      1350,
+      375,
+      4,
+      372,
+      0,
+      "MASK"
+    ],
+    [
+      1351,
+      375,
+      0,
+      364,
+      0,
+      "UTX_PREPARED_SOURCE_V23"
+    ],
+    [
+      1353,
+      376,
+      0,
+      364,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      1354,
+      376,
+      0,
+      358,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      1355,
+      358,
+      0,
+      377,
+      1,
+      "UTX_VIEW_COLLECTION"
+    ],
+    [
+      1356,
+      358,
+      3,
+      377,
+      0,
+      "UTX_TEXTURE_SETUP"
+    ],
+    [
+      1357,
+      364,
+      0,
+      377,
+      3,
+      "UTX_VIEW_COLLECTION"
+    ],
+    [
+      1358,
+      364,
+      3,
+      377,
+      2,
+      "UTX_TEXTURE_SETUP"
+    ],
+    [
+      1364,
+      342,
+      0,
+      383,
+      0,
+      "FILE_3D_GLB"
+    ],
+    [
+      1365,
+      383,
+      0,
+      353,
+      0,
+      "*"
+    ],
+    [
+      1366,
+      122,
+      0,
+      375,
+      1,
+      "IMAGE"
+    ],
+    [
+      1367,
+      122,
+      0,
+      369,
+      1,
+      "IMAGE"
+    ],
+    [
+      1368,
+      353,
+      0,
+      384,
+      0,
+      "MESH"
+    ],
+    [
+      1369,
+      377,
+      2,
+      384,
+      1,
+      "IMAGE"
+    ],
+    [
+      1370,
+      377,
+      3,
+      384,
+      2,
+      "IMAGE"
+    ],
+    [
+      1371,
+      377,
+      4,
+      384,
+      3,
+      "IMAGE"
+    ],
+    [
+      1372,
+      384,
+      0,
+      385,
+      0,
+      "MESH"
+    ],
+    [
+      1373,
+      385,
+      0,
+      388,
+      0,
+      "FILE_3D_GLB"
+    ],
+    [
+      1374,
+      387,
+      0,
+      375,
+      3,
+      "UTX_RUNTIME_POLICY"
+    ],
+    [
+      1376,
+      335,
+      0,
+      337,
+      0,
+      "MESH"
+    ],
+    [
+      1377,
+      388,
+      0,
+      386,
+      0,
+      "FILE_3D_GLB"
+    ],
+    [
+      1417,
+      502,
+      0,
+      326,
+      0,
+      "MESH"
+    ],
+    [
+      1418,
+      326,
+      0,
+      335,
+      0,
+      "MESH"
+    ],
+    [
+      1419,
+      326,
+      0,
+      333,
+      0,
+      "MESH"
+    ],
+    [
+      1420,
+      356,
+      0,
+      383,
+      1,
+      "CLIP"
+    ],
+    [
+      1421,
+      383,
+      1,
+      357,
+      0,
+      "CLIP"
+    ],
+    [
+      1422,
+      383,
+      1,
+      376,
+      0,
+      "CLIP"
+    ],
+    [
+      1500,
+      501,
+      6,
+      502,
+      0,
+      "FILE_3D"
+    ],
+    [
+      1506,
+      122,
+      1,
+      506,
+      0,
+      "MASK"
+    ],
+    [
+      1507,
+      506,
+      0,
+      507,
+      0,
+      "MASK"
+    ],
+    [
+      1508,
+      507,
+      0,
+      375,
+      2,
+      "MASK"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "1 · 上传高模、参考图与抠图开关",
+      "bounding": [
+        0,
+        0,
+        830,
+        1100
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "2 · 智能减面与低模 UV 展开",
+      "bounding": [
+        890,
+        0,
+        770,
+        1100
+      ],
+      "color": "#4e7a5b",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "3 · 法线/AO 烘焙与顶点焊接",
+      "bounding": [
+        1720,
+        0,
+        890,
+        1270
+      ],
+      "color": "#8a6d3b",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "4 · UltraTex 模型加载与条件准备",
+      "bounding": [
+        2670,
+        0,
+        1210,
+        1080
+      ],
+      "color": "#7b4b8a",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "5 · UltraTex 多视角 PBR 生成",
+      "bounding": [
+        3940,
+        0,
+        850,
+        700
+      ],
+      "color": "#b06634",
+      "flags": {}
+    },
+    {
+      "id": 6,
+      "title": "6 · 贴图烘焙、材质合并与成品导出",
+      "bounding": [
+        4850,
+        0,
+        1230,
+        660
+      ],
+      "color": "#2f7d57",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.1,
+      "offset": [
+        6002.440874041682,
+        3142.451540879596
+      ]
+    },
+    "frontendVersion": "1.49.6",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

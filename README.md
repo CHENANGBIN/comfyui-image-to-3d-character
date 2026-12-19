@@ -1,4 +1,4 @@
-# Image-to-3D Game Character Pipeline（ComfyUI + Colab L4 中英文双语分步版）
+# Image-to-3D Game Character Pipeline
 
 **简体中文** | [English](README_EN.md)
 
@@ -10,7 +10,7 @@
 > **仅供个人学习与研究使用，禁止用于商业用途！**
 > 本仓库自有的工作流与脚本采用 MIT 协议，但 **Step 03 贴图上色环节（UltraTex）所依赖的 `FLUX.2 Klein base 9B` 模型并非宽松开源协议**，其受 Black Forest Labs 的 **`FLUX Non-Commercial License v2.1`（非商业许可）** 约束。因此，整套流程产出的带贴图模型**仅限个人学习、评估与非商业创作，严禁未经授权直接用于任何商业项目或付费服务**。
 
-一套面向**游戏角色资产学习与原型制作**的 ComfyUI 分步式工作流与 **Google Colab L4 (24 GB)** 一键部署笔记（提供**中/英双语工作流与文档**），完整打通：
+一套面向**游戏角色资产学习与原型制作**的 ComfyUI 分步式工作流与 **Google Colab L4** 一键部署方案，提供中/英双语工作流与文档：
 
 **单张参考图 → 1024 粗模（TRELLIS.2 / Pixal3D） → Hi3D 1536 高精雕刻 → 智能减面 + 2K PBR 烘焙上色**
 
@@ -26,23 +26,23 @@
 
 ---
 
-### 最终成品 360° 动态预览（女骑士头身分离成品）
+### 最终成品 360° 动态预览
 
-| 头部与五官特写（含双麻花辫） | 身体与盔甲部分（钢甲 / 皮带 / 战裙） |
+| 头部与五官特写 | 身体与盔甲 |
 | :---: | :---: |
 | ![Face Close-up Turntable](docs/images/demo_face_closeup.gif) | ![Armor Body Turntable](docs/images/demo_armor_body.gif) |
 
 ---
 
-## 一、核心亮点（相对原版一条龙流的工程改进）
+## 一、核心亮点
 
-本项目改编自开源项目 [PixelArtistry-Hi3D](https://github.com/pixelartistry/PixelArtistry-Hi3D)，在保留核心高质量生成参数的基础上，针对真实角色生产与云端运行做了 5 项实用改造：
+本项目基于 [PixelArtistry-Hi3D](https://github.com/pixelartistry/PixelArtistry-Hi3D) 构建，核心特点如下：
 
-1. **分步解耦、可中断可质检**：拆分为 `Step01 → Step02 → Step03` 三个独立阶段，每步可先验收，遇到局部瑕疵（如手指、发丝、眼部衔接或穿模）可先在 Blender 修整再进入下一步，避免跑半小时全盘返工。
-2. **全链路透明通道直通（防抠图翻车）**：3 个阶段统一新增 `InvertMask` + `开关：自动抠图`（默认 `false`）。使用透明底 PNG 时直接绕过 BiRefNet，彻底解决浅色背景把头模误判成“白衣服/肩膀”或把脸部掏空的问题。
-3. **纯引擎拆分，更干净省显存**：将粗模阶段拆为纯 **TRELLIS.2**（`Step01_CM.json`）与纯 **Pixal3D + MoGe**（`Step01_CM_Pixal3D.json`）两份工作流，移除冗余切换分支，统一裁剪边距 `pad_factor = 1.05` 以提高主体有效像素占比。
-4. **中英双语工作流 + 规范化输出**：`workflows/zh/` 与 `workflows/en/` 提供功能完全一致的双语版本；`Step03_Tex.json` 重排为 6 个清晰的阶段分组并精简为仅输出最终成品 `step03_final_*.glb`；产物统一按 `step01/ → step02/ → step03/` 归档。
-5. **Colab L4 一键免 Token 环境**：[ImageTo3D_Character_Colab_L4.ipynb](ImageTo3D_Character_Colab_L4.ipynb) 自动安装 Blender 5.0 无头 EGL 渲染环境、锁定 7 个自定义节点的稳定 commit、预下载 16 个公开权重（全程免 `HF_TOKEN`），并支持挂载 Google Drive 自动保存产出。
+1. **分步解耦、可质检**：拆分为 `Step01 → Step02 → Step03` 三个独立阶段，每步均可先验收，遇到局部瑕疵（如手指、发丝、眼部衔接或穿模）可先在 Blender 修整再进入下一步。
+2. **透明通道直通抠图开关**：3 个阶段均内置 `InvertMask` + `开关：自动抠图`（默认 `false`）。使用透明底 PNG 时直接绕过 BiRefNet，避免浅色背景被误判为多余衣物/肩膀或脸部破损。
+3. **独立粗模引擎**：提供纯 **TRELLIS.2**（`Step01_CM.json`）与纯 **Pixal3D + MoGe**（`Step01_CM_Pixal3D.json`）两份工作流，统一 `pad_factor = 1.05` 提高主体有效像素占比。
+4. **双语工作流与规范化输出**：提供 `workflows/zh/` 与 `workflows/en/` 双语版本；`Step03_Tex.json` 按 6 个阶段分组并仅输出 `step03_final_*.glb`；产物统一归档至 `step01/ → step02/ → step03/`。
+5. **一键云端环境**：[ImageTo3D_Character_Colab_L4.ipynb](ImageTo3D_Character_Colab_L4.ipynb) 自动配置 Blender 5.0 无头 EGL 环境、7 个锁定 commit 的自定义节点及 16 个免 Token 公开模型，支持挂载 Google Drive 自动保存产出。
 
 ---
 
@@ -72,10 +72,10 @@
 
 ```text
 .
-├── ImageTo3D_Character_Colab_L4.ipynb   # Colab L4 一键部署笔记（免 HF_TOKEN）
+├── ImageTo3D_Character_Colab_L4.ipynb   # Colab L4 一键部署笔记
 ├── scripts/
-│   ├── setup_windows.bat                # Windows 一键安装入口（双击运行）
-│   ├── setup_windows.ps1                # Windows 完整环境与模型安装脚本
+│   ├── setup_windows.bat                # Windows 一键安装入口
+│   ├── setup_windows.ps1                # Windows 环境与模型安装脚本
 │   └── run_windows.bat                  # Windows 启动 ComfyUI 脚本
 ├── workflows/
 │   ├── zh/                              # 中文版工作流
@@ -83,16 +83,16 @@
 │   │   ├── Step01_CM_Pixal3D.json
 │   │   ├── Step02_HD.json
 │   │   └── Step03_Tex.json
-│   └── en/                              # 英文版工作流（与中文版参数完全一致）
+│   └── en/                              # 英文版工作流
 │       ├── Step01_CM.json
 │       ├── Step01_CM_Pixal3D.json
 │       ├── Step02_HD.json
 │       └── Step03_Tex.json
 ├── docs/
-│   ├── prompt_guide.md                  # AI 生图提示词规范与模板（中文）
-│   ├── prompt_guide_en.md               # AI Image Prompt Guide & Templates (English)
-│   └── images/                          # 展示图与 360° 动态 GIF
-├── examples/                            # 开箱即测的女骑士透明底参考图
+│   ├── prompt_guide.md                  # 提示词规范与模板（中文）
+│   ├── prompt_guide_en.md               # Prompt Guide (English)
+│   └── images/                          # 展示图与 360° GIF
+├── examples/                            # 示例透明底参考图
 │   ├── paladin_full_cutout.png
 │   ├── paladin_head_cutout.png
 │   └── paladin_body_cutout.png
@@ -111,7 +111,7 @@
 3. 点击 **全部运行 (Run all)**，约 6～9 分钟完成安装与模型下载。
 4. 点击第 4 个单元格输出的代理链接打开 ComfyUI（如遇代理断连，可将 `ACCESS_MODE` 切为 `cloudflared`）。
 
-> 也可直接使用 `examples/` 目录中的女骑士透明底 PNG 进行首次跑通测试。
+> 也可直接使用 `examples/` 目录中的示例透明底 PNG 进行首次测试。
 
 ### 备选：Windows 本地一键部署（16 GB+ 显存推荐）
 1. 确保本地已安装 **Git for Windows**、**Python 3.11 / 3.12**（勾选加入 `PATH`）及 NVIDIA 驱动（建议留出至少 50 GB 磁盘空间）。
@@ -137,9 +137,9 @@
 ## 五、实用参数、已知问题与避坑经验
 
 ### 1. UltraTex 上色模型选择：`Q8_0` vs `Q4_0`
-`Step03_Tex.json` 的节点 `354` 默认使用 **`FLUX.2-klein-base-9B Q8_0`**，Colab 笔记也已同时预装原版 **`Q4_0`**（均免 `HF_TOKEN`，可在下拉框直接切换）：
-- 在当前有限的测试样本下，`Q8_0` 与 `Q4_0`（以及同为 8-bit 的 `FP8`）肉眼可见的差异并不明显，可能受样本数量与单图风格影响尚未完全拉开差距。
-- **实用建议**：**显存紧张时优先选用 `Q4_0`**（占用约 7–8 GB）；**显存充裕时（如 Colab L4 24 GB）仍建议保持默认 `Q8_0`**，以获得更高的量化保真度与更稳的细节余量。
+`Step03_Tex.json` 节点 `354` 默认使用 **`FLUX.2-klein-base-9B Q8_0`**，环境同时预装 **`Q4_0`**（均免 `HF_TOKEN`，下拉框直接切换）：
+- 在当前有限的测试样本下，`Q8_0` 与 `Q4_0` 的肉眼差异不明显，可能受样本量限制尚未完全拉开差距。
+- **建议**：显存紧张时优先选用 **`Q4_0`**（约 7–8 GB）；显存充裕时（如 Colab L4 24 GB）仍建议使用精度更高的 **`Q8_0`**。
 
 ### 2. 常见瑕疵与一键修复：眼球“胶水状”粘连
 - **现象**：成品模型的**眼睛部分**经常会出现眼球贴图与眼眶底模衔接不佳，呈现轻微的**“胶水状”反光粘连、发白或糊边**（单图 AI 上色在凹陷眼窝与高光球面处的典型通病）。
@@ -160,8 +160,8 @@
 ## 六、协议与致谢 / License & Credits
 
 > [!IMPORTANT]
-> - **本仓库自有内容**（分步工作流改动、中英文说明、Colab 笔记、提示词指南、展示图）：基于 [MIT License](LICENSE) 开源。
-> - **上游模型与权重保留各自独立许可（并非全部开源商用）**：
+> - **本仓库自有内容**（工作流、文档、Colab 笔记、部署脚本、展示图）：基于 [MIT License](LICENSE) 开源。
+> - **上游模型与权重保留各自独立许可**：
 >   - **FLUX.2 Klein base 9B**（`Step03_Tex.json` 中的 UltraTex 贴图上色底座，Black Forest Labs）：受 **`FLUX Non-Commercial License v2.1`** 约束（**非宽松开源协议，仅限非商业学习研究**；如需商用必须另行获得商业授权或更换商用协议的贴图模型）。
 >   - **Hi3D** 节点与权重（AeroX / OCEANO HK HOLDING LIMITED）：遵循 **Hi3D Open License Agreement v1.0**（如将 Hi3D 本身集成至产品/服务需遵循其署名与体量限制）。
 >   - **TRELLIS.2 / Pixal3D / MoGe / DINOv3** 等模型各自遵循对应官方许可（其中 DINOv3 遵循 Meta DINOv3 License）。
